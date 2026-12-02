@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Полиця: каталог ігор із пошуком, станами екрана та дизайн-системою на токенах. Практичні роботи 6–7.">
+  <title>Полиця: каталог ігор | ПР 7</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script src="tests.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <p class="brand"><span class="brand__mark" aria-hidden="true">П</span>Полиця</p>
+
+      <nav class="app-nav" aria-label="Розділи додатку">
+        <button class="nav-tab is-active" type="button" data-view="catalog" aria-current="page">Каталог</button>
+        <button class="nav-tab" type="button" data-view="uikit">UI-Kit</button>
+      </nav>
+
+      <button class="btn btn--secondary btn--small theme-toggle" type="button" id="theme-toggle" aria-pressed="false">
+        <span class="theme-toggle__track" aria-hidden="true"></span>
+        Темна тема
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main" id="main">
+
+    <!-- ===================== Розділ 1: Каталог (стани екрана) ===================== -->
+    <section class="view" data-view-panel="catalog" aria-labelledby="catalog-title">
+      <div class="hero">
+        <div class="hero__content">
+          <h1 id="catalog-title">Моя полиця ігор</h1>
+          <p class="hero__lead">Шукайте гру за назвою, прибирайте пройдені та оновлюйте список.</p>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <span class="hero__tile hero__tile--1">H</span>
+          <span class="hero__tile hero__tile--2">D</span>
+          <span class="hero__tile hero__tile--3">S</span>
+        </div>
+      </div>
+
+      <div class="control-panel">
+      <div class="toolbar">
+        <div class="field">
+          <label class="field__label" for="search">Пошук за назвою</label>
+          <div class="field__control">
+            <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input class="field__input field__input--with-icon" id="search" type="search" placeholder="Наприклад, Hades" autocomplete="off">
+          </div>
+        </div>
+        <button class="btn btn--primary" type="button" id="refresh-btn">
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.7-4.3L4 8" /><path d="M4 4v4h4" /><path d="M4 13a8 8 0 0 0 14.7 4.3L20 16" /><path d="M20 20v-4h-4" /></svg>
+          Оновити
+        </button>
+      </div>
+
+      <div class="state-switcher" role="group" aria-labelledby="switcher-label">
+        <p class="state-switcher__label" id="switcher-label">Панель тестування станів</p>
+        <div class="state-switcher__buttons">
+          <button class="chip" type="button" data-switch="content" aria-pressed="false">Дані</button>
+          <button class="chip" type="button" data-switch="loading" aria-pressed="true">Завантаження</button>
+          <button class="chip" type="button" data-switch="empty" aria-pressed="false">Порожній</button>
+          <button class="chip" type="button" data-switch="error" aria-pressed="false">Помилка</button>
+        </div>
+      </div>
+      </div>
+
+      <p class="visually-hidden" id="state-announcer" aria-live="polite"></p>
+
+      <!-- Стан: loading -->
+      <div class="state" data-state="loading" aria-busy="true">
+        <p class="visually-hidden">Завантаження списку ігор…</p>
+        <ul class="card-grid" aria-hidden="true">
+          <li class="card">
+            <span class="skeleton skeleton--cover"></span>
+            <div class="card__body">
+              <span class="skeleton skeleton--title"></span>
+              <span class="skeleton skeleton--line"></span>
+              <span class="skeleton skeleton--button"></span>
+            </div>
+          </li>
+          <li class="card">
+            <span class="skeleton skeleton--cover"></span>
+            <div class="card__body">
+              <span class="skeleton skeleton--title"></span>
+              <span class="skeleton skeleton--line"></span>
+              <span class="skeleton skeleton--button"></span>
+            </div>
+          </li>
+          <li class="card">
+            <span class="skeleton skeleton--cover"></span>
+            <div class="card__body">
+              <span class="skeleton skeleton--title"></span>
+              <span class="skeleton skeleton--line"></span>
+              <span class="skeleton skeleton--button"></span>
+            </div>
+          </li>
+          <li class="card">
+            <span class="skeleton skeleton--cover"></span>
+            <div class="card__body">
+              <span class="skeleton skeleton--title"></span>
+              <span class="skeleton skeleton--line"></span>
+              <span class="skeleton skeleton--button"></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Стан: content -->
+      <div class="state is-hidden" data-state="content">
+        <div class="list-head">
+          <h2 class="list-head__title" id="list-title" tabindex="-1">Ігри на полиці</h2>
+          <p class="results-count" id="results-count"></p>
+        </div>
+        <ul class="card-grid" id="game-list" aria-labelledby="list-title"></ul>
+      </div>
+
+      <!-- Стан: empty -->
+      <div class="state is-hidden" data-state="empty">
+        <div class="state-panel">
+          <div class="state-panel__badge">
+          <svg class="state-panel__icon" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M10 70h76" />
+            <path d="M18 70v10M78 70v10" />
+            <rect x="24" y="32" width="20" height="38" rx="3" stroke-dasharray="5 5" />
+            <rect x="52" y="22" width="20" height="48" rx="3" stroke-dasharray="5 5" />
+          </svg>
+          </div>
+          <h2 id="empty-title">Полиця порожня</h2>
+          <p class="state-panel__text" id="empty-text">Ви видалили всі ігри зі списку. Поверніть стартовий набір, щоб продовжити.</p>
+          <div class="state-panel__actions">
+            <button class="btn btn--primary" type="button" id="empty-action">Відновити список</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Стан: error -->
+      <div class="state is-hidden" data-state="error">
+        <div class="state-panel state-panel--error">
+          <div class="state-panel__badge">
+          <svg class="state-panel__icon" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M48 12 88 80H8Z" />
+            <path d="M48 38v20" />
+            <path d="M48 68v1" />
+          </svg>
+          </div>
+          <h2>Не вдалося завантажити список</h2>
+          <p class="state-panel__text">Сервер не відповів за 10 секунд. Перевірте з'єднання з інтернетом і повторіть спробу.</p>
+          <p><code class="error-code">503 Service Unavailable</code></p>
+          <div class="state-panel__actions">
+            <button class="btn btn--primary" type="button" id="retry-btn">Повторити спробу</button>
+          </div>
+        </div>
+      </div>
+
+      <template id="game-card-template">
+        <li class="card">
+          <div class="card__cover" aria-hidden="true"><span class="card__initial"></span></div>
+          <div class="card__body">
+            <h3 class="card__title"></h3>
+            <p class="card__meta"><span class="badge"></span><span class="card__year"></span></p>
+            <div class="card__footer">
+              <p class="card__rating"><span aria-hidden="true">★</span> <span class="visually-hidden">Оцінка:</span> <span class="card__rating-value"></span></p>
+              <button class="btn btn--ghost btn--small" type="button" data-action="delete"><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16" /><path d="M10 11v6M14 11v6" /><path d="M6 7l1 13h10l1-13" /><path d="M9 7V4h6v3" /></svg>Видалити</button>
+            </div>
+          </div>
+        </li>
+      </template>
+    </section>
+
+    <!-- ===================== Розділ 2: UI-Kit / Дизайн-система ===================== -->
+    <section class="view is-hidden" data-view-panel="uikit" aria-labelledby="uikit-title">
+      <div class="hero hero--compact">
+        <div class="hero__content">
+        <h1 id="uikit-title">UI-Kit / Дизайн-система</h1>
+        <p class="hero__lead">Усі компоненти беруть кольори, відступи й радіуси лише із семантичних і компонентних токенів. Перемкніть тему в шапці: класи компонентів не змінюються, змінюються тільки значення семантичних токенів.</p>
+        </div>
+      </div>
+
+      <!-- Кнопки -->
+      <section class="kit-section" aria-labelledby="kit-buttons-title">
+        <h2 id="kit-buttons-title">Кнопки</h2>
+        <p class="kit-section__desc">Три основні типи та допоміжний Ghost у чотирьох станах. Стани Hover і Focus зафіксовано класами <code>.is-hover</code> та <code>.is-focus</code> для наочності; на справжніх кнопках вони вмикаються наведенням і клавішею Tab.</p>
+        <div class="table-scroll">
+          <table class="kit-table">
+            <thead>
+              <tr>
+                <th scope="col">Тип</th>
+                <th scope="col">Default</th>
+                <th scope="col">Hover</th>
+                <th scope="col">Focus</th>
+                <th scope="col">Disabled</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Primary</th>
+                <td><button class="btn btn--primary" type="button">Зберегти</button></td>
+                <td><button class="btn btn--primary is-hover" type="button">Зберегти</button></td>
+                <td><button class="btn btn--primary is-focus" type="button">Зберегти</button></td>
+                <td><button class="btn btn--primary" type="button" disabled>Зберегти</button></td>
+              </tr>
+              <tr>
+                <th scope="row">Secondary</th>
+                <td><button class="btn btn--secondary" type="button">Скасувати</button></td>
+                <td><button class="btn btn--secondary is-hover" type="button">Скасувати</button></td>
+                <td><button class="btn btn--secondary is-focus" type="button">Скасувати</button></td>
+                <td><button class="btn btn--secondary" type="button" disabled>Скасувати</button></td>
+              </tr>
+              <tr>
+                <th scope="row">Danger</th>
+                <td><button class="btn btn--danger" type="button">Видалити</button></td>
+                <td><button class="btn btn--danger is-hover" type="button">Видалити</button></td>
+                <td><button class="btn btn--danger is-focus" type="button">Видалити</button></td>
+                <td><button class="btn btn--danger" type="button" disabled>Видалити</button></td>
+              </tr>
+              <tr>
+                <th scope="row">Ghost</th>
+                <td><button class="btn btn--ghost" type="button">Прибрати</button></td>
+                <td><button class="btn btn--ghost is-hover" type="button">Прибрати</button></td>
+                <td><button class="btn btn--ghost is-focus" type="button">Прибрати</button></td>
+                <td><button class="btn btn--ghost" type="button" disabled>Прибрати</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Поля введення -->
+      <section class="kit-section" aria-labelledby="kit-fields-title">
+        <h2 id="kit-fields-title">Текстові поля</h2>
+        <p class="kit-section__desc">Кожне поле має прив'язаний <code>&lt;label&gt;</code>. Стан помилки задається атрибутом <code>aria-invalid="true"</code>, а текст помилки пов'язано через <code>aria-describedby</code>.</p>
+        <div class="kit-fields">
+          <div class="field">
+            <label class="field__label" for="kit-default">Назва гри (Default)</label>
+            <input class="field__input" id="kit-default" type="text" placeholder="Введіть назву">
+            <p class="field__hint">Від 2 до 60 символів.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="kit-hover">Назва гри (Hover)</label>
+            <input class="field__input is-hover" id="kit-hover" type="text" placeholder="Введіть назву">
+          </div>
+          <div class="field">
+            <label class="field__label" for="kit-focus">Назва гри (Focus)</label>
+            <input class="field__input is-focus" id="kit-focus" type="text" value="Hollow">
+          </div>
+          <div class="field">
+            <label class="field__label" for="kit-disabled">Назва гри (Disabled)</label>
+            <input class="field__input" id="kit-disabled" type="text" value="Hades" disabled>
+          </div>
+          <div class="field">
+            <label class="field__label" for="kit-error">Назва гри (Error)</label>
+            <input class="field__input" id="kit-error" type="text" value="Hades" aria-invalid="true" aria-describedby="kit-error-msg">
+            <p class="field__error" id="kit-error-msg">Така гра вже є на полиці.</p>
+          </div>
+        </div>
+
+        <form class="kit-form" id="validation-form" novalidate>
+          <h3>Перевірка в дії</h3>
+          <div class="field">
+            <label class="field__label" for="email">Електронна пошта для сповіщень</label>
+            <input class="field__input" id="email" type="email" placeholder="name@mail.com" autocomplete="email" aria-invalid="false" aria-describedby="email-error email-success">
+            <p class="field__error is-hidden" id="email-error"></p>
+            <p class="field__success is-hidden" id="email-success">Адресу прийнято.</p>
+          </div>
+          <button class="btn btn--primary" type="submit">Перевірити адресу</button>
+        </form>
+      </section>
+
+      <!-- Картка -->
+      <section class="kit-section" aria-labelledby="kit-cards-title">
+        <h2 id="kit-cards-title">Картка контенту</h2>
+        <p class="kit-section__desc">Той самий компонент, що й у каталозі. Hover піднімає тінь, Focus підсвічує рамку, коли фокус усередині картки.</p>
+        <div class="card-grid">
+          <div>
+            <p class="kit-caption">Default</p>
+            <article class="card">
+              <div class="card__cover card__cover--indie" aria-hidden="true"><span class="card__initial">S</span></div>
+              <div class="card__body">
+                <h3 class="card__title">Stardew Valley</h3>
+                <p class="card__meta"><span class="badge">Інді</span><span>2016</span></p>
+                <div class="card__footer">
+                  <p class="card__rating"><span aria-hidden="true">★</span> <span class="visually-hidden">Оцінка:</span> 8,9</p>
+                  <button class="btn btn--ghost btn--small" type="button"><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16" /><path d="M10 11v6M14 11v6" /><path d="M6 7l1 13h10l1-13" /><path d="M9 7V4h6v3" /></svg>Видалити</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div>
+            <p class="kit-caption">Hover</p>
+            <article class="card is-hover">
+              <div class="card__cover card__cover--rpg" aria-hidden="true"><span class="card__initial">D</span></div>
+              <div class="card__body">
+                <h3 class="card__title">Disco Elysium</h3>
+                <p class="card__meta"><span class="badge">Рольова</span><span>2019</span></p>
+                <div class="card__footer">
+                  <p class="card__rating"><span aria-hidden="true">★</span> <span class="visually-hidden">Оцінка:</span> 9,1</p>
+                  <button class="btn btn--ghost btn--small" type="button"><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16" /><path d="M10 11v6M14 11v6" /><path d="M6 7l1 13h10l1-13" /><path d="M9 7V4h6v3" /></svg>Видалити</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div>
+            <p class="kit-caption">Focus</p>
+            <article class="card is-focus">
+              <div class="card__cover card__cover--strategy" aria-hidden="true"><span class="card__initial">I</span></div>
+              <div class="card__body">
+                <h3 class="card__title">Into the Breach</h3>
+                <p class="card__meta"><span class="badge">Стратегія</span><span>2018</span></p>
+                <div class="card__footer">
+                  <p class="card__rating"><span aria-hidden="true">★</span> <span class="visually-hidden">Оцінка:</span> 8,7</p>
+                  <button class="btn btn--ghost btn--small" type="button"><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16" /><path d="M10 11v6M14 11v6" /><path d="M6 7l1 13h10l1-13" /><path d="M9 7V4h6v3" /></svg>Видалити</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Токени -->
+      <section class="kit-section" aria-labelledby="kit-tokens-title">
+        <h2 id="kit-tokens-title">Семантичні кольорові токени</h2>
+        <p class="kit-section__desc">Саме ці токени перевизначає темна тема. Порівняйте кольори до й після перемикання.</p>
+        <div class="swatch-grid">
+          <div class="swatch"><span class="swatch__chip swatch__chip--page"></span><code>--color-bg-page</code></div>
+          <div class="swatch"><span class="swatch__chip swatch__chip--surface"></span><code>--color-bg-surface</code></div>
+          <div class="swatch"><span class="swatch__chip swatch__chip--text"></span><code>--color-text-primary</code></div>
+          <div class="swatch"><span class="swatch__chip swatch__chip--primary"></span><code>--color-primary</code></div>
+          <div class="swatch"><span class="swatch__chip swatch__chip--danger"></span><code>--color-danger</code></div>
+          <div class="swatch"><span class="swatch__chip swatch__chip--success"></span><code>--color-success</code></div>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

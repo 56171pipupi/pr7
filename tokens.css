@@ -1,0 +1,557 @@
+/* =========================================================================
+   tokens.css — дизайн-токени проєкту «Полиця»
+   Трирівнева ієрархія: Primitive → Semantic → Component.
+   Компоненти (styles.css) звертаються ЛИШЕ до Semantic і Component токенів.
+   Тема перемикається перевизначенням ЛИШЕ Semantic токенів.
+   ========================================================================= */
+
+:root {
+  /* Primitive Tokens */
+  /* Рівень 1: сирі значення палітри, шкал розмірів, відступів, часу. */
+
+  /* --- Нейтральна палітра з фіолетовим відтінком (ink) --- */
+  --ink-0: #ffffff;
+  --ink-25: #f9f9fd;
+  --ink-50: #f2f2f9;
+  --ink-100: #e7e7f3;
+  --ink-200: #d6d7e8;
+  --ink-300: #b9bbd3;
+  --ink-400: #8d90ad;
+  --ink-500: #696c8a;
+  --ink-600: #50536f;
+  --ink-700: #393b55;
+  --ink-800: #272941;
+  --ink-850: #1c1e34;
+  --ink-900: #141528;
+  --ink-950: #0b0c19;
+
+  /* --- Акцент (indigo / violet) --- */
+  --indigo-100: #e7e5ff;
+  --indigo-200: #d0ccff;
+  --indigo-300: #afa8ff;
+  --indigo-400: #9188fc;
+  --indigo-600: #5547e0;
+  --indigo-700: #4335bd;
+  --indigo-800: #2f2690;
+  --indigo-900: #221c62;
+  --violet-600: #7a3ae6;
+  --violet-800: #4d1f9e;
+
+  /* --- Статуси --- */
+  --red-100: #fde8ea;
+  --red-300: #f8a8b0;
+  --red-400: #f2808b;
+  --red-600: #c9334a;
+  --red-700: #a3283b;
+  --red-950: #3b141b;
+
+  --green-100: #dcf6e8;
+  --green-400: #52d394;
+  --green-700: #17703f;
+  --green-950: #0e2c1d;
+
+  --amber-100: #fff1d4;
+  --amber-400: #f7c046;
+  --amber-700: #7f5604;
+  --amber-900: #3a2a06;
+
+  /* --- Жанрові градієнти (світла й глибока точки) --- */
+  --orange-400: #ff9a45;
+  --crimson-700: #b8263f;
+  --purple-400: #a47dff;
+  --purple-800: #3f2fc2;
+  --aqua-400: #3fd2bd;
+  --aqua-800: #0b5f72;
+  --pink-400: #ff7cba;
+  --pink-800: #9c1a55;
+
+  /* --- Прозорі кольори --- */
+  --white-a12: rgb(255 255 255 / 0.12);
+  --white-a20: rgb(255 255 255 / 0.2);
+  --white-a35: rgb(255 255 255 / 0.35);
+  --white-a80: rgb(255 255 255 / 0.8);
+  --white-a85: rgb(255 255 255 / 0.85);
+  --ink950-a30: rgb(11 12 25 / 0.3);
+  --ink900-a75: rgb(20 21 40 / 0.75);
+  --indigo-a10: rgb(85 71 224 / 0.1);
+  --indigo-a14: rgb(85 71 224 / 0.14);
+  --indigo-a30: rgb(85 71 224 / 0.3);
+  --indigo-light-a18: rgb(145 136 252 / 0.18);
+  --violet-a10: rgb(122 58 230 / 0.1);
+  --violet-a16: rgb(122 58 230 / 0.16);
+
+  /* --- Шкала відступів --- */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-56: 56px;
+  --space-64: 64px;
+
+  /* --- Шкала розмірів --- */
+  --size-1: 1px;
+  --size-2: 2px;
+  --size-3: 3px;
+  --size-4: 4px;
+  --size-18: 18px;
+  --size-20: 20px;
+  --size-36: 36px;
+  --size-44: 44px;
+  --size-48: 48px;
+  --size-64: 64px;
+  --size-104: 104px;
+  --size-128: 128px;
+  --size-150: 150px;
+  --size-160: 160px;
+  --size-200: 200px;
+  --size-220: 220px;
+  --size-250: 250px;
+  --size-280: 280px;
+  --size-320: 320px;
+  --size-680: 680px;
+  --size-1160: 1160px;
+
+  /* --- Типографіка --- */
+  --font-family-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-display: Bahnschrift, "DIN Alternate", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-family-mono: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+
+  --font-size-12: 0.75rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-22: 1.375rem;
+  --font-size-32: 2rem;
+  --font-size-44: 2.75rem;
+  --font-size-72: 4.5rem;
+
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+
+  --line-height-100: 1;
+  --line-height-115: 1.15;
+  --line-height-150: 1.5;
+
+  --letter-spacing-tight: -0.02em;
+  --measure-48: 48ch;
+  --measure-64: 64ch;
+
+  /* --- Радіуси --- */
+  --radius-6: 6px;
+  --radius-12: 12px;
+  --radius-18: 18px;
+  --radius-24: 24px;
+  --radius-full: 999px;
+
+  /* --- Кути нахилу --- */
+  --angle-tilt-left: -11deg;
+  --angle-tilt-slight: 3deg;
+  --angle-tilt-right: 13deg;
+
+  /* --- Тіні --- */
+  --shadow-light-sm: 0 1px 2px rgb(20 21 40 / 0.05), 0 2px 8px rgb(20 21 40 / 0.05);
+  --shadow-light-lg: 0 6px 14px rgb(20 21 40 / 0.06), 0 20px 40px rgb(67 53 189 / 0.16);
+  --shadow-light-accent: 0 6px 16px rgb(85 71 224 / 0.3);
+  --shadow-light-hero: 0 20px 50px rgb(67 53 189 / 0.28);
+  --shadow-dark-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-dark-lg: 0 14px 40px rgb(0 0 0 / 0.55);
+  --shadow-dark-accent: 0 6px 18px rgb(145 136 252 / 0.25);
+  --shadow-dark-hero: 0 20px 60px rgb(0 0 0 / 0.5);
+  --shadow-tile: 0 14px 30px rgb(11 12 25 / 0.35);
+  --shadow-text: 0 2px 12px rgb(11 12 25 / 0.3);
+
+  /* --- Розмиття --- */
+  --blur-12: 12px;
+
+  /* --- Рух --- */
+  --duration-120: 120ms;
+  --duration-220: 220ms;
+  --duration-1400: 1400ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+
+  /* Semantic Tokens */
+  /* Рівень 2: ролі властивостей в інтерфейсі (посилання на примітиви). Саме цей рівень перевизначає темна тема. */
+  color-scheme: light;
+
+  /* Фони */
+  --color-bg-page: var(--ink-50);
+  --color-bg-surface: var(--ink-0);
+  --color-bg-raised: var(--ink-0);
+  --color-bg-subtle: var(--ink-25);
+  --color-bg-muted: var(--ink-100);
+  --color-bg-translucent: var(--white-a80);
+  --color-glow-a: var(--indigo-a14);
+  --color-glow-b: var(--violet-a10);
+
+  /* Текст */
+  --color-text-primary: var(--ink-900);
+  --color-text-secondary: var(--ink-600);
+  --color-text-muted: var(--ink-500);
+  --color-text-on-accent: var(--ink-0);
+  --color-text-on-media: var(--ink-0);
+  --color-text-on-media-soft: var(--white-a85);
+
+  /* Межі */
+  --color-border-default: var(--ink-100);
+  --color-border-strong: var(--ink-200);
+
+  /* Акцент */
+  --color-primary: var(--indigo-600);
+  --color-primary-hover: var(--indigo-700);
+  --color-primary-soft: var(--indigo-100);
+  --color-primary-glow: var(--indigo-a30);
+  --color-primary-wash: var(--indigo-a10);
+  --color-focus-ring: var(--indigo-600);
+
+  /* Банер */
+  --color-hero-start: var(--indigo-600);
+  --color-hero-end: var(--violet-600);
+
+  /* Статуси */
+  --color-danger: var(--red-600);
+  --color-danger-hover: var(--red-700);
+  --color-danger-soft: var(--red-100);
+  --color-danger-text: var(--red-700);
+  --color-success: var(--green-700);
+  --color-success-soft: var(--green-100);
+  --color-rating: var(--amber-700);
+  --color-rating-soft: var(--amber-100);
+
+  /* Неактивні елементи */
+  --color-disabled-bg: var(--ink-100);
+  --color-disabled-text: var(--ink-400);
+  --color-disabled-border: var(--ink-100);
+
+  /* Завантаження */
+  --color-skeleton-base: var(--ink-100);
+  --color-skeleton-shine: var(--ink-25);
+
+  /* Медіа-декор (обкладинки) */
+  --color-media-shine: var(--white-a20);
+  --color-media-ring: var(--white-a35);
+  --color-media-stripe: var(--white-a12);
+
+  /* Жанри: світла та глибока точки градієнта */
+  --color-genre-action: var(--orange-400);
+  --color-genre-action-deep: var(--crimson-700);
+  --color-genre-rpg: var(--purple-400);
+  --color-genre-rpg-deep: var(--purple-800);
+  --color-genre-indie: var(--aqua-400);
+  --color-genre-indie-deep: var(--aqua-800);
+  --color-genre-strategy: var(--pink-400);
+  --color-genre-strategy-deep: var(--pink-800);
+
+  /* Тіні */
+  --shadow-raised: var(--shadow-light-sm);
+  --shadow-hover: var(--shadow-light-lg);
+  --shadow-accent: var(--shadow-light-accent);
+  --shadow-hero: var(--shadow-light-hero);
+  --shadow-media: var(--shadow-tile);
+  --shadow-media-text: var(--shadow-text);
+
+  /* Типографіка */
+  --font-body: var(--font-family-sans);
+  --font-display: var(--font-family-display);
+  --font-code: var(--font-family-mono);
+
+  --text-size-xs: var(--font-size-12);
+  --text-size-sm: var(--font-size-14);
+  --text-size-md: var(--font-size-16);
+  --text-size-lg: var(--font-size-18);
+  --text-size-xl: var(--font-size-22);
+  --text-size-2xl: var(--font-size-32);
+  --text-size-3xl: var(--font-size-44);
+  --text-size-display: var(--font-size-72);
+
+  --text-weight-regular: var(--font-weight-400);
+  --text-weight-medium: var(--font-weight-500);
+  --text-weight-semibold: var(--font-weight-600);
+  --text-weight-bold: var(--font-weight-700);
+
+  --leading-none: var(--line-height-100);
+  --leading-tight: var(--line-height-115);
+  --leading-base: var(--line-height-150);
+  --tracking-tight: var(--letter-spacing-tight);
+
+  /* Відступи */
+  --spacing-3xs: var(--space-2);
+  --spacing-2xs: var(--space-4);
+  --spacing-xs: var(--space-8);
+  --spacing-sm: var(--space-12);
+  --spacing-md: var(--space-16);
+  --spacing-lg: var(--space-24);
+  --spacing-xl: var(--space-32);
+  --spacing-2xl: var(--space-40);
+  --spacing-3xl: var(--space-56);
+  --spacing-4xl: var(--space-64);
+
+  /* Розміри та розкладка */
+  --size-hairline: var(--size-1);
+  --size-lift: var(--size-4);
+  --size-icon: var(--size-18);
+  --size-icon-lg: var(--size-64);
+  --size-badge-lg: var(--size-104);
+  --size-control-height: var(--size-44);
+  --size-control-height-sm: var(--size-36);
+  --size-swatch: var(--size-48);
+  --size-toggle-track: var(--size-36);
+  --size-toggle-thumb: var(--size-20);
+  --layout-max-width: var(--size-1160);
+  --layout-card-min: var(--size-250);
+  --layout-field-min: var(--size-280);
+  --layout-swatch-min: var(--size-160);
+  --layout-table-min: var(--size-680);
+  --layout-media-height: var(--size-150);
+  --layout-hero-min-height: var(--size-220);
+  --layout-hero-art-width: var(--size-320);
+  --layout-hero-art-height: var(--size-200);
+  --layout-tile-width: var(--size-128);
+  --layout-tile-height: var(--size-160);
+  --layout-text-max: var(--measure-64);
+  --layout-text-narrow: var(--measure-48);
+
+  /* Межі, радіуси, фокус */
+  --border-width-default: var(--size-1);
+  --border-width-strong: var(--size-2);
+  --radius-small: var(--radius-6);
+  --radius-control: var(--radius-12);
+  --radius-card: var(--radius-18);
+  --radius-panel: var(--radius-24);
+  --radius-round: var(--radius-full);
+  --focus-ring-width: var(--size-3);
+  --focus-ring-offset: var(--size-2);
+
+  /* Декор */
+  --tilt-left: var(--angle-tilt-left);
+  --tilt-slight: var(--angle-tilt-slight);
+  --tilt-right: var(--angle-tilt-right);
+  --blur-glass: var(--blur-12);
+
+  /* Рух */
+  --motion-fast: var(--duration-120);
+  --motion-base: var(--duration-220);
+  --motion-shimmer: var(--duration-1400);
+  --easing-standard: var(--ease-out);
+
+
+  /* Component Tokens */
+  /* Рівень 3: прив'язка семантичних токенів до конкретних компонентів. */
+
+  /* --- Кнопки --- */
+  --btn-height: var(--size-control-height);
+  --btn-height-sm: var(--size-control-height-sm);
+  --btn-padding-x: var(--spacing-lg);
+  --btn-padding-x-sm: var(--spacing-sm);
+  --btn-gap: var(--spacing-xs);
+  --btn-radius: var(--radius-control);
+  --btn-border-width: var(--border-width-default);
+  --btn-font-size: var(--text-size-sm);
+  --btn-font-weight: var(--text-weight-semibold);
+  --btn-icon-size: var(--size-icon);
+  --btn-focus-ring-width: var(--focus-ring-width);
+  --btn-focus-ring-offset: var(--focus-ring-offset);
+  --btn-focus-ring-color: var(--color-focus-ring);
+
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-bg-hover: var(--color-primary-hover);
+  --btn-primary-text: var(--color-text-on-accent);
+  --btn-primary-shadow: var(--shadow-accent);
+
+  --btn-secondary-bg: var(--color-bg-surface);
+  --btn-secondary-bg-hover: var(--color-bg-subtle);
+  --btn-secondary-text: var(--color-text-primary);
+  --btn-secondary-border: var(--color-border-strong);
+  --btn-secondary-border-hover: var(--color-text-muted);
+
+  --btn-danger-bg: var(--color-danger);
+  --btn-danger-bg-hover: var(--color-danger-hover);
+  --btn-danger-text: var(--color-text-on-accent);
+
+  --btn-ghost-text: var(--color-text-secondary);
+  --btn-ghost-bg-hover: var(--color-danger-soft);
+  --btn-ghost-text-hover: var(--color-danger-text);
+
+  --btn-disabled-bg: var(--color-disabled-bg);
+  --btn-disabled-text: var(--color-disabled-text);
+  --btn-disabled-border: var(--color-disabled-border);
+
+  /* --- Поля введення --- */
+  --input-height: var(--size-control-height);
+  --input-padding-x: var(--spacing-sm);
+  --input-radius: var(--radius-control);
+  --input-border-width: var(--border-width-default);
+  --input-bg: var(--color-bg-subtle);
+  --input-bg-focus: var(--color-bg-surface);
+  --input-text: var(--color-text-primary);
+  --input-placeholder: var(--color-text-muted);
+  --input-icon: var(--color-text-muted);
+  --input-border: var(--color-border-strong);
+  --input-border-hover: var(--color-text-muted);
+  --input-border-focus: var(--color-primary);
+  --input-focus-ring: var(--color-primary-glow);
+  --input-border-error: var(--color-danger);
+  --input-error-ring: var(--color-danger-soft);
+  --input-error-text: var(--color-danger-text);
+  --input-success-text: var(--color-success);
+  --input-disabled-bg: var(--color-disabled-bg);
+  --input-disabled-text: var(--color-disabled-text);
+  --input-disabled-border: var(--color-disabled-border);
+  --input-label-text: var(--color-text-primary);
+  --input-hint-text: var(--color-text-secondary);
+
+  /* --- Банер (hero) --- */
+  --hero-bg: linear-gradient(120deg, var(--color-hero-start), var(--color-hero-end));
+  --hero-text: var(--color-text-on-media);
+  --hero-text-soft: var(--color-text-on-media-soft);
+  --hero-radius: var(--radius-panel);
+  --hero-padding-y: var(--spacing-2xl);
+  --hero-padding-x: var(--spacing-2xl);
+  --hero-shadow: var(--shadow-hero);
+  --hero-stripe: var(--color-media-stripe);
+  --hero-tile-shadow: var(--shadow-media);
+  --hero-tile-border: var(--color-media-ring);
+
+  /* --- Панель керування --- */
+  --panel-bg: var(--color-bg-surface);
+  --panel-border: var(--color-border-default);
+  --panel-radius: var(--radius-panel);
+  --panel-padding: var(--spacing-lg);
+  --panel-shadow: var(--shadow-raised);
+
+  /* --- Сегментований перемикач --- */
+  --segment-bg: var(--color-bg-muted);
+  --segment-padding: var(--spacing-2xs);
+  --segment-radius: var(--radius-control);
+  --segment-item-radius: var(--radius-small);
+  --segment-item-height: var(--size-control-height-sm);
+  --segment-item-padding-x: var(--spacing-md);
+  --segment-item-text: var(--color-text-secondary);
+  --segment-item-text-hover: var(--color-text-primary);
+  --segment-item-active-bg: var(--color-bg-raised);
+  --segment-item-active-text: var(--color-primary);
+  --segment-item-active-shadow: var(--shadow-raised);
+
+  /* --- Картка --- */
+  --card-bg: var(--color-bg-surface);
+  --card-border: var(--color-border-default);
+  --card-border-hover: var(--color-border-strong);
+  --card-border-focus: var(--color-primary);
+  --card-border-width: var(--border-width-default);
+  --card-radius: var(--radius-card);
+  --card-padding: var(--spacing-md);
+  --card-gap: var(--spacing-xs);
+  --card-shadow: var(--shadow-raised);
+  --card-shadow-hover: var(--shadow-hover);
+  --card-lift: var(--size-lift);
+  --card-media-height: var(--layout-media-height);
+  --card-media-text: var(--color-text-on-media);
+  --card-media-text-shadow: var(--shadow-media-text);
+  --card-media-shine: var(--color-media-shine);
+  --card-media-ring: var(--color-media-ring);
+  --card-media-font-size: var(--text-size-display);
+
+  /* --- Бейджі --- */
+  --badge-bg: var(--color-bg-muted);
+  --badge-text: var(--color-text-secondary);
+  --badge-radius: var(--radius-round);
+  --badge-padding-y: var(--spacing-3xs);
+  --badge-padding-x: var(--spacing-xs);
+  --rating-bg: var(--color-rating-soft);
+  --rating-text: var(--color-rating);
+
+  /* --- Скелетон --- */
+  --skeleton-base: var(--color-skeleton-base);
+  --skeleton-shine: var(--color-skeleton-shine);
+  --skeleton-radius: var(--radius-small);
+  --skeleton-line: var(--text-size-sm);
+  --skeleton-line-lg: var(--text-size-xl);
+
+  /* --- Шапка та вкладки --- */
+  --header-bg: var(--color-bg-translucent);
+  --header-border: var(--color-border-default);
+  --header-blur: var(--blur-glass);
+  --brand-bg: linear-gradient(135deg, var(--color-hero-start), var(--color-hero-end));
+  --brand-text: var(--color-text-on-media);
+
+  /* --- Перемикач теми --- */
+  --toggle-track: var(--color-border-strong);
+  --toggle-track-on: var(--color-primary);
+  --toggle-thumb: var(--color-bg-surface);
+
+  /* --- Панелі станів (empty / error) --- */
+  --state-panel-bg: var(--color-bg-surface);
+  --state-panel-border: var(--color-border-strong);
+  --state-panel-border-error: var(--color-danger-soft);
+  --state-panel-radius: var(--radius-panel);
+  --state-badge-bg: var(--color-primary-soft);
+  --state-badge-icon: var(--color-primary);
+  --state-badge-bg-error: var(--color-danger-soft);
+  --state-badge-icon-error: var(--color-danger);
+  --error-code-bg: var(--color-danger-soft);
+  --error-code-text: var(--color-danger-text);
+}
+
+
+/* =========================================================================
+   Темна тема: перевизначаються ВИКЛЮЧНО семантичні токени.
+   Компонентні токени посилаються на семантичні, тому оновлюються самі.
+   ========================================================================= */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg-page: var(--ink-950);
+  --color-bg-surface: var(--ink-900);
+  --color-bg-raised: var(--ink-800);
+  --color-bg-subtle: var(--ink-850);
+  --color-bg-muted: var(--ink-850);
+  --color-bg-translucent: var(--ink900-a75);
+  --color-glow-a: var(--indigo-light-a18);
+  --color-glow-b: var(--violet-a16);
+
+  --color-text-primary: var(--ink-50);
+  --color-text-secondary: var(--ink-300);
+  --color-text-muted: var(--ink-400);
+  --color-text-on-accent: var(--ink-950);
+
+  --color-border-default: var(--ink-800);
+  --color-border-strong: var(--ink-700);
+
+  --color-primary: var(--indigo-400);
+  --color-primary-hover: var(--indigo-300);
+  --color-primary-soft: var(--indigo-900);
+  --color-primary-glow: var(--indigo-light-a18);
+  --color-primary-wash: var(--indigo-light-a18);
+  --color-focus-ring: var(--indigo-300);
+
+  --color-hero-start: var(--indigo-800);
+  --color-hero-end: var(--violet-800);
+
+  --color-danger: var(--red-400);
+  --color-danger-hover: var(--red-300);
+  --color-danger-soft: var(--red-950);
+  --color-danger-text: var(--red-300);
+  --color-success: var(--green-400);
+  --color-success-soft: var(--green-950);
+  --color-rating: var(--amber-400);
+  --color-rating-soft: var(--amber-900);
+
+  --color-disabled-bg: var(--ink-850);
+  --color-disabled-text: var(--ink-500);
+  --color-disabled-border: var(--ink-800);
+
+  --color-skeleton-base: var(--ink-850);
+  --color-skeleton-shine: var(--ink-800);
+
+  --shadow-raised: var(--shadow-dark-sm);
+  --shadow-hover: var(--shadow-dark-lg);
+  --shadow-accent: var(--shadow-dark-accent);
+  --shadow-hero: var(--shadow-dark-hero);
+}
